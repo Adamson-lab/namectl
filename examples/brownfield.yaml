@@ -1,0 +1,19 @@
+resources:
+  - id: old-bucket
+    type: aws.s3_bucket
+    name: Finance_Reports
+    legacy: true
+  - id: old-storage
+    type: azure.storage_account
+    name: acmefinreports01
+    legacy: true
+  - id: copy-paste-storage
+    type: azure.storage_account
+    name: AcmeFinReports01
+  - id: hand-edited-vault
+    type: azure.key_vault
+    name: kv-fin-ledger-final
+    intent: {bu: fin, workload: ledger, env: prod, region: weu, instance: "01"}
+  - id: bad-project
+    type: gcp.project_id
+    name: acme-ssl-proxy

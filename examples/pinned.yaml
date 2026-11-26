@@ -1,0 +1,11 @@
+# Names are PINNED next to intent, so any policy change that would rename a live resource fails CI.
+resources:
+  - id: ledger-archive
+    type: aws.s3_bucket
+    name: acme-fin-ledger-p-use1-01-tqpni
+    intent: {bu: fin, workload: ledger, env: prod, region: use1, instance: "01"}
+  - id: ledger-rg
+    type: azure.resource_group
+    scope_id: sub-fin-prod
+    name: rg-acme-fin-ledger-p-use1-01
+    intent: {bu: fin, workload: ledger, env: prod, region: use1, instance: "01"}

@@ -1,0 +1,30 @@
+# ORG POLICY: what YOUR company allows. Edit freely; platform rules still apply on top.
+version: 1
+org: acme
+hash_length: 5          # base32 characters (25 bits)
+vocabulary:
+  env:    {dev: d, test: t, stage: s, prod: p}
+  region: {use1: use1, euw1: euw1, weu: weu, eus2: eus2, usc1: usc1, afsn: afsn}
+token_format:
+  bu:       '[a-z][a-z0-9]{1,5}'
+  workload: '[a-z][a-z0-9]{1,23}'
+  instance: '[0-9]{2}'
+# Shortened in this order when over budget. Other tokens are never cut.
+truncate:
+  - {token: workload, floor: 3}
+  - {token: bu, floor: 2}
+types:
+  aws.s3_bucket:            {abbr: s3,   delimiter: '-', parts: [org, bu, workload, env, region, instance, hash]}
+  aws.iam_role:             {abbr: role, delimiter: '-', parts: [org, bu, workload, env, abbr, instance]}
+  aws.dynamodb_table:       {abbr: ddb,  delimiter: '-', parts: [org, bu, workload, env, abbr, instance]}
+  azure.storage_account:    {abbr: st,   delimiter: '',  parts: [abbr, org, bu, workload, env, instance, hash]}
+  azure.key_vault:          {abbr: kv,   delimiter: '-', parts: [abbr, bu, workload, env, hash]}
+  azure.resource_group:     {abbr: rg,   delimiter: '-', parts: [abbr, org, bu, workload, env, region, instance]}
+  azure.vnet:               {abbr: vnet, delimiter: '-', parts: [abbr, org, bu, workload, env, region, instance]}
+  azure.linux_vm:           {abbr: vm,   delimiter: '-', parts: [abbr, bu, workload, env, region, instance]}
+  azure.windows_vm:         {abbr: w,    delimiter: '',  parts: [abbr, bu, workload, env, instance]}
+  azure.container_registry: {abbr: cr,   delimiter: '',  parts: [abbr, org, bu, workload, env, hash]}
+  azure.aks_cluster:        {abbr: aks,  delimiter: '-', parts: [abbr, org, bu, workload, env, region, instance]}
+  gcp.compute_instance:     {abbr: vm,   delimiter: '-', parts: [abbr, bu, workload, env, region, instance]}
+  gcp.storage_bucket:       {abbr: gcs,  delimiter: '-', parts: [org, bu, workload, env, region, instance, hash]}
+  gcp.project_id:           {abbr: prj,  delimiter: '-', parts: [org, bu, workload, env, hash]}

@@ -1,0 +1,11 @@
+resources:
+  - id: ledger-archive
+    type: aws.s3_bucket
+    intent: {bu: fin, workload: ledger, env: prod, region: use1, instance: "01"}
+  - id: ledger-vault
+    type: azure.key_vault
+    intent: {bu: fin, workload: ledger, env: prod, region: weu, instance: "01"}
+  - id: ledger-vm
+    type: gcp.compute_instance
+    scope_id: prj-fin-prod/usc1-a
+    intent: {bu: fin, workload: ledger, env: prod, region: usc1, instance: "01"}

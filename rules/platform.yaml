@@ -1,0 +1,122 @@
+# PLATFORM TRUTH: what the cloud accepts. Org preferences do NOT belong here.
+# Reviewed 2026-11-26. This is a subset of each provider's rules; see README "Limits".
+sources:
+  s3:      https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html
+  iam:     https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html
+  ddb:     https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html
+  # Read from Microsoft's China mirror (the global page was truncated on fetch).
+  azure:   https://docs.azure.cn/en-us/azure-resource-manager/management/resource-name-rules
+  gce:     https://docs.cloud.google.com/compute/docs/naming-resources
+  gcs:     https://docs.cloud.google.com/storage/docs/naming
+  gcpproj: https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects
+
+types:
+  aws.s3_bucket:
+    source: s3
+    scope: global
+    min: 3
+    max: 63
+    regex: '[a-z0-9][a-z0-9.-]*[a-z0-9]'
+    forbid_substrings: ['..']
+    forbid_prefixes: ['xn--', 'sthree-', 'amzn-s3-demo-']
+    # '-an' is valid only in the account regional namespace, which this tool does not model.
+    forbid_suffixes: ['-s3alias', '--ol-s3', '.mrap', '--x-s3', '--table-s3', '-an']
+    forbid_ipv4: true
+  aws.iam_role:
+    source: iam
+    scope: account
+    case_insensitive: true
+    min: 1
+    max: 64
+    regex: '[A-Za-z0-9+=,.@_-]+'
+  aws.dynamodb_table:
+    source: ddb
+    scope: account-region
+    min: 3
+    max: 255
+    regex: '[A-Za-z0-9_.-]+'
+  azure.storage_account:
+    source: azure
+    scope: global
+    case_insensitive: true
+    min: 3
+    max: 24
+    regex: '[a-z0-9]+'
+  azure.key_vault:
+    source: azure
+    scope: global
+    case_insensitive: true
+    min: 3
+    max: 24
+    regex: '[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9]'
+    forbid_substrings: ['--']
+  azure.resource_group:
+    source: azure
+    scope: subscription
+    case_insensitive: true
+    min: 1
+    max: 90
+    charset: azure_resource_group
+    forbid_suffixes: ['.']
+  azure.vnet:
+    source: azure
+    scope: resource-group
+    case_insensitive: true
+    min: 2
+    max: 64
+    regex: '[A-Za-z0-9]([A-Za-z0-9_.-]*[A-Za-z0-9_])'
+  # VM rules are deliberately STRICTER than Azure: ASCII letters, digits and hyphens only.
+  azure.linux_vm:
+    source: azure
+    scope: resource-group
+    case_insensitive: true
+    min: 1
+    max: 64
+    regex: '[A-Za-z0-9-]*[A-Za-z0-9]'
+  azure.windows_vm:
+    source: azure
+    scope: resource-group
+    case_insensitive: true
+    min: 1
+    max: 15
+    regex: '[A-Za-z0-9-]*[A-Za-z0-9]'
+  azure.container_registry:
+    source: azure
+    scope: global
+    case_insensitive: true
+    min: 5
+    max: 50
+    regex: '[A-Za-z0-9]+'
+  azure.aks_cluster:
+    source: azure
+    scope: resource-group
+    case_insensitive: true
+    min: 1
+    max: 63
+    regex: '[A-Za-z0-9]([A-Za-z0-9_-]*[A-Za-z0-9])?'
+  gcp.compute_instance:
+    source: gce
+    scope: project-location
+    min: 1
+    max: 63
+    regex: '[a-z]([-a-z0-9]*[a-z0-9])?'
+  gcp.storage_bucket:
+    source: gcs
+    scope: global
+    min: 3
+    max: 222
+    max_without_dot: 63
+    max_label: 63
+    regex: '[a-z0-9][a-z0-9_.-]*[a-z0-9]'
+    forbid_prefixes: ['goog']
+    forbid_substrings: ['google', 'g00gle']
+    forbid_ipv4: true
+    warn_dots: 'Dotted bucket names require domain verification.'
+  gcp.project_id:
+    source: gcpproj
+    scope: global
+    min: 6
+    max: 30
+    regex: '[a-z][a-z0-9-]*[a-z0-9]'
+    forbid_substrings: ['google', 'ssl']
+    warn_substrings: ['undefined', 'null']
