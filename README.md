@@ -1,4 +1,4 @@
-# 23. Cross-cloud naming convention generator and validator
+#  Cross-cloud naming convention generator and validator
 
 `namectl` treats a resource name as **compiled output**. You declare intent once. The compiler emits a name for each cloud, checks it against two independent gates (what the cloud accepts, and what your company allows), and refuses when it cannot do so safely.
 
